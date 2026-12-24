@@ -6,8 +6,8 @@ import test from 'node:test';
 
 const root = join(import.meta.dirname, '..'), pages = execFileSync('git', ['ls-files', '-z', 'web'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
 
-test('页面里不放图片和视频', () => {
-  assert.deepEqual(pages.filter(f => /\.(webp|png|jpe?g|gif|avif|svg|mp4|webm|mov)$/i.test(f)), [], '不用 AI 画的人和配图。顾客只用名字、声音条和说的话表示，见 docs/方案.md');
+test('除了登录页那张光点组成的脸，页面里不放图片和视频', () => {
+  assert.deepEqual(pages.filter(f => /\.(webp|png|jpe?g|gif|avif|svg|mp4|webm|mov)$/i.test(f)), ['web/src/portrait.webp'], '不用 AI 画的人和配图。顾客只用名字、声音条和说的话表示，见 docs/方案.md');
 });
 
 test('页面和自带的内容里不写“示例”“模拟”', () => {

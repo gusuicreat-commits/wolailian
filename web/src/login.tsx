@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
+import { Portrait } from './portrait.tsx';
 import { useGo, useTitle } from './ui.tsx';
 
 export type Role = 'staff' | 'manager';
@@ -31,8 +32,8 @@ export function Login() {
     if (name) sessionStorage.setItem('staff', name);
     go(sideOf(location.pathname) === as ? location.pathname + location.search : HOME[as]);
   };
-  return <main className="login"><form onSubmit={enter}>
-    <header><h1>沃来练</h1><p>营业员 AI 情景陪练</p></header>
+  return <main className="login"><Portrait /><form onSubmit={enter}>
+    <header><h1>沃来练</h1><p>每一次表情，每一句语气，<br />AI 都看得见，听得出。</p></header>
     <div className="choice" role="radiogroup" aria-label="身份">{(Object.keys(ROLES) as Role[]).map(r => <label key={r} className={r === as ? 'on' : ''}><input type="radio" name="role" checked={r === as} onChange={() => { setAs(r); setEmpty(false); }} />{ROLES[r]}</label>)}</div>
     {as === 'staff' && <div className="field"><label htmlFor="staff">姓名</label><input id="staff" ref={field} value={typed} onChange={e => { setTyped(e.target.value); setEmpty(false); }} maxLength={20} autoComplete="name" aria-invalid={empty} />
       {empty && <p className="alert" role="alert">请填写姓名</p>}</div>}
