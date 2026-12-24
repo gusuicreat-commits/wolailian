@@ -1,0 +1,8 @@
+#!/bin/sh
+# 合并前自动跑类型检查和测试，任何一项不过就不让合并。用 git merge --no-ff，快进合并不会触发。
+echo "合并前检查：类型检查和测试"
+npm run -s typecheck && npm test --silent > /tmp/wolailian-test.$$ 2>&1
+code=$?
+[ $code -eq 0 ] || { grep -E "^(✖|ℹ fail)|Error" /tmp/wolailian-test.$$ | head -20; echo "没通过，合并已停下。修好上面的问题再合并。"; }
+rm -f /tmp/wolailian-test.$$
+exit $code
